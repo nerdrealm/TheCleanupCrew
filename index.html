@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Cleanup Crew - Top Rated Garage Cleaning, Organization, Junk Removal, and Lawn Care in Toledo, Ohio.">
+    <title>The Cleanup Crew | Toledo Garage & Lawn Services</title>
+    
+    <!-- Google Fonts for a modern, clean look matching your logo -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- BRAND COLORS BASED ON LOGO --- */
+        :root {
+            /* Matches the glossy blue in the logo */
+            --brand-blue: #0099ff; 
+            --brand-dark: #1a1a1a;
+            --brand-gray: #f4f4f4;
+            --white: #ffffff;
+            --text-color: #333333;
+        }
+
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            width: 180px; /* Adjust based on actual logo size */
+        }
+        
+        /* Fallback text if image doesn't load */
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--brand-dark);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--brand-dark);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-blue);
+        }
+
+        .btn-quote {
+            background: var(--brand-blue);
+            color: var(--white) !important;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 153, 255, 0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-quote:hover {
+            transform: translateY(-2px);
+            background: #007acc;
+        }
+
+        /* Mobile Menu */
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--brand-dark);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            /* Background image with overlay to make text pop */
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 85vh; /* 85% of screen height */
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn-hero {
+            background: var(--brand-blue);
+            color: var(--white);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0, 153, 255, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-hero:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--brand-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-header .divider {
+            height: 4px;
+            width: 80px;
+            background: var(--brand-blue);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Two Column Layout for Garage vs Lawn */
+        .services-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .service-category {
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-category:hover {
+            transform: translateY(-5px);
+            border-color: var(--brand-blue);
+        }
+
+        .category-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .category-content {
+            padding: 30px;
+        }
+
+        .category-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--brand-dark);
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-list li::before {
+            content: "✓";
+            color: var(--brand-blue);
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        /* --- INFO BANNER --- */
+        .info-banner {
+            background: var(--brand-dark);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .info-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .info-banner p {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            background: var(--brand-gray);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--brand-blue);
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--brand-blue);
+        }
+
+        .submit-btn {
+            background: var(--brand-blue);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #007acc;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #111;
+            color: #777;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer p strong {
+            color: var(--white);
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            
+            .hamburger { display: block; }
+            
+            .nav-links {
+                display: none; /* Hidden by default on mobile */
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 20px 0;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .services-wrapper {
+                grid-template-columns: 1fr; /* Stack columns */
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <div class="logo-container">
+                <!-- LOGO IMAGE HERE -->
+                <a href="#">
+                    <img src="CleanupCrew.png" alt="The Cleanup Crew Logo" onerror="this.style.display='none'; document.querySelector('.logo-text').style.display='block';">
+                    <span class="logo-text" style="display:none;">THE CLEANUP CREW</span>
+                </a>
+            </div>
+            
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact" class="btn-quote">Get a Free Quote</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>We Clean the Mess<br>So You Don't Have To</h1>
+            <p>Toledo's premier garage organization and lawn care specialists. <br>We haul junk, trim trees, and give you your space back.</p>
+            <a href="#contact" class="btn-hero">Get a Free Quote</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <div class="divider"></div>
+                <p style="margin-top: 15px; color: #666;">Serving the Greater Toledo Area</p>
+            </div>
+
+            <div class="services-wrapper">
+                <!-- Garage Service Card -->
+                <div class="service-category">
+                    <img src="Garage.jpg" alt="Garage Cleaning" class="category-img">
+                    <div class="category-content">
+                        <h3>Garage Cleaning</h3>
+                        <p>Is your garage too full to park your car? We tackle the chaos.</p>
+                        <br>
+                        <ul class="service-list">
+                            <li>Complete Clean-out & Sweeping</li>
+                            <li>Rearranging & Organizing Items</li>
+                            <li>Trash & Debris Haul Away</li>
+                            <li>Shelving Organization</li>
+                            <li>Concrete Floor Cleaning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Lawn Service Card -->
+                <div class="service-category" id="lawn">
+                    <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=800&q=80" alt="Lawn Care" class="category-img">
+                    <div class="category-content">
+                        <h3>Lawn Care</h3>
+                        <p>We keep the outside of your home looking as good as the inside.</p>
+                        <br>
+                        <ul class="service-list">
+                            <li>Mowing & Edging</li>
+                            <li>Branch Trimming</li>
+                            <li>Leaf Blowing & Raking</li>
+                            <li>Yard Debris Removal</li>
+                            <li>Seasonal Cleanups</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION (With Logo) -->
+    <section id="about" class="section" style="background-color: #f8f9fa;">
+        <div class="container">
+            <div class="section-header">
+                <h2>About The Crew</h2>
+                <div class="divider"></div>
+            </div>
+            
+            <!-- Content Layout -->
+            <div style="display: flex; gap: 50px; align-items: center; flex-wrap: wrap; justify-content: center;">
+                
+                <!-- Logo Side -->
+                <div style="flex: 1; min-width: 300px; text-align: center;">
+                     <!-- Using your logo file here -->
+                     <img src="CleanupCrew.png" alt="The Cleanup Crew Logo" style="max-width: 80%; height: auto; display: inline-block; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));">
+                </div>
+                <!-- Text Side -->
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 style="margin-bottom: 20px; color: #1a1a1a; font-size: 1.8rem;">Your Local Toledo Service Team</h3>
+                    
+                    <p style="margin-bottom: 20px; font-size: 1.1rem; line-height: 1.8;">
+                        <strong>The Cleanup Crew</strong> is a locally owned and operated business dedicated to serving homeowners across the Greater Toledo area. We founded this company on a simple promise: to provide reliable, hard-working service that gives you your space back.
+                    </p>
+                    
+                    <p style="margin-bottom: 20px; color: #555;">
+                        We are not just a cleaning service; we are problem solvers. From overgrown lawns to garages packed with years of accumulation, we handle the jobs that feel overwhelming. Our team is fully equipped to haul away junk, organize your storage, and maintain your curb appeal.
+                    </p>
+                    <ul style="margin-bottom: 30px; list-style: none;">
+                        <li style="margin-bottom: 10px;"><strong>✓ Locally Owned (419 Proud)</strong></li>
+                        <li style="margin-bottom: 10px;"><strong>✓ Judgment-Free Service</strong></li>
+                        <li style="margin-bottom: 10px;"><strong>✓ 100% Satisfaction Guaranteed</strong></li>
+                    </ul>
+                    <!-- The Quote Button (Hyperlinked to Contact Form) -->
+                    <a href="#contact" class="btn-quote" style="display: inline-block;">Get a Free Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Banner -->
+    <section class="info-banner">
+        <div class="container">
+            <h2>Serving The Greater Toledo Area</h2>
+            <p>Locally Owned. Reliable. 419 Proud.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get A Free Quote</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="contact-container">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h3>Contact Us</h3>
+                    <p style="margin-bottom: 30px;">Fill out the form for a fast, free estimate on your garage or lawn project.</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Service Area</strong><br>
+                            Toledo, Ohio & Surrounding Areas
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Phone</strong><br>
+                            <a href="tel:4195550123">(419) 555-0123</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            info@thecleanupcrewtoledo.com
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quote Form -->
+                <div class="quote-form">
+                    <form>
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" placeholder="Your Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="(419) ..." required>
+                        </div>
+                        <div class="form-group">
+                            <label>Service Needed</label>
+                            <select style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                                <option>Garage Cleaning / Haul Away</option>
+                                <option>Lawn Care / Trimming</option>
+                                <option>Both</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Details</label>
+                            <textarea rows="4" placeholder="Tell us a little about the job..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Request Quote</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 <strong>The Cleanup Crew</strong>. All Rights Reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; color: #555;">Serving Toledo, Ohio and the 419 Area.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+
+        // Close menu when a link is clicked (for mobile users)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
